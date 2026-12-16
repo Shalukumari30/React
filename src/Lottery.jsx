@@ -31,6 +31,11 @@ function LotteryGame(){
       number.num2 +
       number.num3;
 
+       if (number.num1 === 0 ||
+       number.num2 === 0 ||
+       number.num3 === 0) {
+      return ""
+   }
       if(sum ===15){
          return "You are a winner, Your lucky number is 15"
       }
