@@ -3,48 +3,33 @@ import "./Lottery.css"
 
 function LotteryGame(){
 
-   let [number, setNumber] = useState({num1 : "",num2 : "", num3:""})
-   let [GivenNum, setGivenNum] = useState({num1 : "",num2 : "", num3:""})
+  
 
-   function handelChange(e){
-      let {name,value} = e.target 
-      setNumber((prev)=>{
-        return {
-         ...prev,
-         [name]:value
-        }
-      })
-   }
+   let [number, setNumber] = useState({num1 :0,num2 : 0, num3:0})
+   let [GivenNum, setGivenNum] = useState(0)
 
-   function handelSubmit(e){
-      e.preventDefault()
-      setGivenNum(()=>{
+ function generateNumber() {
+    return Math.floor(Math.random() * 10) + 1;
+}
+
+   function generateLottery(){
+      setNumber(()=>{
          return{
-            num1: number.num1,
-            num2: number.num2,
-            num3: number.num3
+            num1: generateNumber(),
+         num2: generateNumber(),
+         num3: generateNumber()
          }
       })
-
-      setNumber({
-        num1: "",
-        num2: "",
-        num3: ""
-    });
+      setGivenNum((prev)=>prev)
 
    }
 
    let Lottery = useMemo (()=>{
      
-      if(GivenNum.num1 === "" || 
-         GivenNum.num2 === "" ||
-         GivenNum.num3 ===""){
-         return ""
-      } 
       let sum = 
-       Number(GivenNum.num1) +
-      Number(GivenNum.num2) +
-      Number(GivenNum.num3);
+       number.num1 +
+      number.num2 +
+      number.num3;
 
       if(sum ===15){
          return "You are a winner, Your lucky number is 15"
@@ -52,19 +37,21 @@ function LotteryGame(){
       else {
         return "Next Time, Try your luck"
       }
-},[GivenNum])
+},[GivenNum,number])
 
  return(
     <div className="lottery-container">
     <h1 style={{textDecoration:"underline"}}>✧ Lottery Game ✧</h1>
-    <form onSubmit={(e)=>{handelSubmit(e)}}>
-      <h1>Enter random number's :</h1> <br />
-     <input type="number" value={number.num1} name="num1"  onChange={handelChange}/>
-     <input type="number"  value={number.num2} name="num2"  onChange={handelChange}/>
-     <input type="number" value={number.num3} name="num3"  onChange={handelChange}/> <br /> <br />
-   <button type="submit">calculate</button>
-    </form>
+    
+       <h1>{number.num1}</h1>
+            <h1>{number.num2}</h1>
+            <h1>{number.num3}</h1>
+    <button onClick={generateLottery}>
+            Generate Lucky Numbers
+         </button>
+
     <h1 className="heading">{Lottery}</h1>
+
     </div>
  )
 
